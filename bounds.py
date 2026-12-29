@@ -6,5 +6,5 @@ route to before the autoscaler starts. Nothing derives them, and nothing
 downstream clamps them to something smaller.
 """
 
-MIN_INSTANCES = 2
-MAX_INSTANCES = 5
+MIN_INSTANCES = 1
+MAX_INSTANCES = 6
