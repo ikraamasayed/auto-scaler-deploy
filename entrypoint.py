@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 
+from bounds import MIN_INSTANCES
 from docker_manager import DockerManager
 
 TEMPLATE_PATH = os.environ.get("NGINX_TEMPLATE", "/etc/nginx/nginx.conf.template")
@@ -56,9 +57,8 @@ def start_nginx() -> None:
 
 def main() -> None:
     """Bring the stack up and become the autoscaler process."""
-    min_instances = int(os.environ.get("MIN_INSTANCES", "2"))
     manager = DockerManager()
-    instances = manager.ensure_instances(min_instances)
+    instances = manager.ensure_instances(MIN_INSTANCES)
     print(f"App instances ready: {[instance.name for instance in instances]}", flush=True)
     manager.write_upstream(instances)
     render_nginx_conf()
