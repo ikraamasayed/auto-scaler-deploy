@@ -18,6 +18,7 @@ COPY app.py /app/app.py
 WORKDIR /autoscaler
 RUN pip install --no-cache-dir flask==3.0.3 requests==2.32.3
 COPY autoscaler.py /autoscaler/autoscaler.py
+COPY bounds.py /autoscaler/bounds.py
 COPY process_manager.py /autoscaler/docker_manager.py
 COPY entrypoint.py /autoscaler/entrypoint.py
 
@@ -27,8 +28,6 @@ COPY index.html script.js style.css /usr/share/nginx/html/
 COPY nginx.conf.template /etc/nginx/nginx.conf.template
 
 ENV PYTHONUNBUFFERED=1 \
-    MIN_INSTANCES=2 \
-    MAX_INSTANCES=4 \
     CAPACITY_PER_MINUTE=20 \
     SCALE_OUT_THRESHOLD=80 \
     SCALE_IN_THRESHOLD=20 \
