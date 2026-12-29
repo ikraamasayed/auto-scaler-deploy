@@ -7,4 +7,4 @@ downstream clamps them to something smaller.
 """
 
 MIN_INSTANCES = 1
-MAX_INSTANCES = 16
+MAX_INSTANCES = 6
