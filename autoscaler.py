@@ -11,9 +11,11 @@ from flask import Flask, Response, jsonify, request
 
 from docker_manager import DockerManager
 
+# The instance bounds are plain values in bounds.py, not read from the
+# environment and not derived from anything.
+from bounds import MAX_INSTANCES, MIN_INSTANCES
+
 # Compose passes these environment settings into the autoscaler container.
-MIN_INSTANCES = int(os.environ.get("MIN_INSTANCES", "2"))
-MAX_INSTANCES = int(os.environ.get("MAX_INSTANCES", "5"))
 CAPACITY_PER_INSTANCE = int(os.environ.get("CAPACITY_PER_MINUTE", "20"))
 SCALE_OUT_THRESHOLD = float(os.environ.get("SCALE_OUT_THRESHOLD", "80"))
 SCALE_IN_THRESHOLD = float(os.environ.get("SCALE_IN_THRESHOLD", "20"))
