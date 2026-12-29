@@ -17,9 +17,10 @@ to run in one container.
 | Autoscaler calls the Docker Engine API | Autoscaler calls a process manager with the same interface | Same scaling decisions, different isolation boundary |
 | Nginx runs in its own container | Nginx runs in the same container | One container to deploy |
 
-`autoscaler.py`, `app.py` and the dashboard files are copied from the original
-repository unchanged. The only file that differs in behaviour is `process_manager.py`,
-which is installed as the autoscaler's manager module.
+`app.py` and the dashboard files are copied from the original repository unchanged.
+`autoscaler.py` differs in one place: the minimum and maximum instance counts come from
+`bounds.py` instead of environment variables, so the limits are plain values in the code.
+`process_manager.py` is the new file, installed as the autoscaler's manager module.
 
 ## What is still real
 
@@ -30,8 +31,8 @@ which is installed as the autoscaler's manager module.
   `/health`, adds it to Nginx's upstream list and reloads Nginx.
 - Below 20%, or when the remaining instances have enough headroom, it removes an
   instance from the upstream list first and then stops it.
-- Minimum 2, maximum 4 instances here (the original allows 5; the free host has 512 MB
-  of memory).
+- Minimum 1, maximum 6 instances, set as plain values in `bounds.py`. Nothing else
+  caps them.
 - The dashboard is the original one: instance cards, live utilisation, traffic controls
   and the autoscaler's event log over server-sent events.
 
