@@ -4,6 +4,8 @@ A hosted deployment of [auto-scaler](https://github.com/ikraamasayed/auto-scaler
 local auto-scaling stack: a Flask app pool behind Nginx, with a Python autoscaler that
 adds and removes instances based on measured load and a live dashboard.
 
+Live: https://auto-scaler-deploy.onrender.com
+
 The original project runs Flask containers behind Nginx and the autoscaler creates
 containers through the Docker Engine API. That needs a Docker socket, which a free
 single-container host does not give you. This repository is the same project packaged
